@@ -121,16 +121,117 @@ body::after {
   box-shadow: 0 0 25px var(--neon-pink);
   transform: translateY(-2px);
 }
+      
+/* メインコンテンツと右側の <aside> を横並びにするコンテナ */
+.cyber-layout {
+  display: flex;
+  align-items: flex-start; /* 上端を揃える */
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 840px;
+}
+
+/* 左側：現在の縦並びカード群 */
+.cyber-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  max-width: 480px;
+}
+
+/* 右側：追加する <aside>（現在の .cyber-card とデザインを統一） */
+.cyber-aside {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--panel-bg);
+  border: 1px solid var(--neon-pink); /* ホラーの警戒色として赤ピンクの枠線 */
+  box-shadow:
+    0 0 20px rgba(255, 0, 85, 0.2),
+    inset 0 0 15px rgba(255, 0, 85, 0.08);
+  padding: 1.5rem;
+  clip-path: polygon(
+    0 14px, 14px 0,
+    100% 0, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 0 100%
+  );
+}
+
+.aside-tag {
+  font-size: 0.7rem;
+  color: var(--neon-yellow);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.6rem;
+}
+
+.aside-title {
+  font-size: 1.15rem;
+  color: var(--neon-pink);
+  text-shadow: 0 0 8px rgba(255, 0, 85, 0.7);
+  margin-bottom: 0.8rem;
+}
+
+.aside-text {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #a9c7d9;
+  margin-bottom: 1.2rem;
+}
+
+.aside-log {
+  list-style: none;
+  border-top: 1px dashed rgba(0, 243, 255, 0.3);
+  padding-top: 0.8rem;
+  font-size: 0.75rem;
+  color: #8eb4c9;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.aside-log span {
+  color: var(--neon-cyan);
+  margin-right: 0.3rem;
+}
+
+/* スマホなど画面幅が狭いときは縦並びに自動切り替え */
+@media (max-width: 768px) {
+  .cyber-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+  .cyber-main,
+  .cyber-aside {
+    width: 100%;
+    max-width: 480px;
+  }
+}
     </style>
   </head>
   <body>
-    <div class="cyber-card">
-      <img src="./Copys/assets/logo.svg">
-    </div>
-    <div class="cyber-card">
-      <h1 class="cyber-title">亜空間を覗くのなら、その深淵に除かれる覚悟を決めろ</h1>
-      <p class="cyber-text">接続ステータス: オンライン。暗号化プロトコルが有効です。</p>
-      <a href="./Copys/index.html" class="cyber-btn" target="_blank">亜空間捜索</a>
+    <div class="cyber-layout">
+    <main class="cyber-main">
+      <div class="cyber-card">
+        <img src="./Copys/assets/logo.svg">
+      </div>
+      <div class="cyber-card">
+        <h1 class="cyber-title">亜空間を覗くのなら、その深淵に除かれる覚悟を決めろ</h1>
+        <p class="cyber-text">接続ステータス: オンライン。暗号化プロトコルが有効です。</p>
+        <a href="./Copys/index.html" class="cyber-btn" target="_blank">亜空間捜索</a>
+      </div>
+    </main>
+    <aside class="cyber-aside">
+      <div class="aside-tag">SUB.SYS // WATCHER</div>
+      <h2 class="aside-title">深淵観測ログ</h2>
+      <p class="aside-text">対象の視線反応を常時モニタリング中。異常値を検出した場合は直ちに通信を遮断してください。</p>
+
+      <ul class="aside-log">
+        <li><span>[00:12]</span> 空間歪曲率: 84.2%</li>
+        <li><span>[01:49]</span> 未確認の生体反応を検知</li>
+        <li><span>[04:44]</span> 警告: 視線が一致しました</li>
+      </ul>
+  </aside>
     </div>
   </body>
 </html>
