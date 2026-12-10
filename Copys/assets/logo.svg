@@ -1,150 +1,254 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Void Animated Horror Icon">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Void Human Eye Animated Horror Icon">
   <style>
-    /* 外周リングの不気味な逆回転 */
-    .void-ring-outer {
-      transform-origin: 64px 64px;
-      animation: spin-slow 36s linear infinite;
+    /* 外周ルーンリングの重厚な回転 */
+    .rune-ring-outer {
+      transform-origin: 256px 256px;
+      animation: spin-cw 60s linear infinite;
     }
-    .void-ring-inner {
-      transform-origin: 64px 64px;
-      animation: spin-reverse 24s linear infinite;
-    }
-
-    /* 瞳孔・虹彩が対象を探すように不規則に動く */
-    .void-pupil-group {
-      animation: eye-dart 6.5s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    .rune-ring-inner {
+      transform-origin: 256px 256px;
+      animation: spin-ccw 40s linear infinite;
     }
 
-    /* 不意にピクリと瞬きする（scaleYで上下の瞼が閉じる動き） */
-    .void-eye-blink {
-      transform-origin: 64px 64px;
-      animation: eye-blink 5.2s infinite;
+    /* 亀裂の脈動 */
+    .blood-fissures {
+      animation: fissure-pulse 3.5s ease-in-out infinite;
     }
 
-    /* 血管・亀裂の脈動 */
-    .void-veins {
-      animation: vein-pulse 3s ease-in-out infinite;
+    /* 人間らしい神経質な視線の動き（小刻みなサッケード運動） */
+    .human-iris-mover {
+      animation: human-eye-dart 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
     }
 
-    @keyframes spin-slow {
+    /* 瞬きアニメーション */
+    .human-eyelid-blink {
+      transform-origin: 256px 256px;
+      animation: human-blink 5.4s infinite;
+    }
+
+    /* 恐怖や驚きで瞳孔がギュッと縮む動き */
+    .human-pupil {
+      transform-origin: 256px 256px;
+      animation: pupil-shock 6.5s ease-in-out infinite;
+    }
+
+    @keyframes spin-cw {
       from { transform: rotate(0deg); }
       to   { transform: rotate(360deg); }
     }
-
-    @keyframes spin-reverse {
+    @keyframes spin-ccw {
       from { transform: rotate(360deg); }
       to   { transform: rotate(0deg); }
     }
-
-    @keyframes eye-dart {
+    @keyframes fissure-pulse {
+      0%, 100% { opacity: 0.6; filter: url(#crimsonGlow); }
+      50%      { opacity: 1;   filter: url(#intenseGlow); }
+    }
+    @keyframes human-eye-dart {
       0%, 14%   { transform: translate(0px, 0px); }
-      17%, 34%  { transform: translate(-5px, -1.5px); } /* 左上を睨む */
-      37%, 52%  { transform: translate(5.5px, 1px); }    /* 右へ素早く移動 */
-      55%, 68%  { transform: translate(1px, -2.5px); }   /* 上を伺う */
-      71%, 85%  { transform: translate(-2px, 2px); }     /* 下を覗き込む */
-      88%, 100% { transform: translate(0px, 0px); }      /* 正面（こちら）を凝視 */
+      16%, 32%  { transform: translate(-22px, -5px); } /* 左をギョロッと見る */
+      34%, 48%  { transform: translate(24px, 4px); }   /* 右へ素早く視線を飛ばす */
+      50%, 62%  { transform: translate(8px, -12px); }  /* 上目遣い */
+      64%, 78%  { transform: translate(-10px, 10px); } /* 下を覗き込む */
+      80%, 100% { transform: translate(0px, 0px); }    /* 正面をじっと凝視 */
     }
-
-    @keyframes eye-blink {
-      0%, 44%, 48%, 88%, 92%, 95%, 100% {
-        transform: scaleY(1);
-      }
-      46% {
-        transform: scaleY(0.04); /* 1回目の瞬き */
-      }
-      90%, 93.5% {
-        transform: scaleY(0.04); /* 2回連続の痙攣するような瞬き */
-      }
+    @keyframes human-blink {
+      0%, 42%, 45%, 88%, 91%, 94.5%, 100% { transform: scaleY(1); }
+      43.5%      { transform: scaleY(0.02); }
+      89.5%, 93% { transform: scaleY(0.02); }
     }
-
-    @keyframes vein-pulse {
-      0%, 100% { opacity: 0.65; }
-      50%      { opacity: 1; }
+    @keyframes pupil-shock {
+      0%, 14%, 80%, 100% { transform: scale(1); }
+      34%, 48%           { transform: scale(0.72); } /* 驚愕・恐怖で瞳孔が収縮 */
     }
   </style>
 
   <defs>
     
-    <radialGradient id="voidBg" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#240509" />
-      <stop offset="55%" stop-color="#0a0304" />
-      <stop offset="100%" stop-color="#020101" />
+    <radialGradient id="slateBg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#1a090c" />
+      <stop offset="60%" stop-color="#0b0607" />
+      <stop offset="100%" stop-color="#030202" />
     </radialGradient>
 
     
-    <filter id="bloodGlow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="2.5" result="blur" />
+    <linearGradient id="ancientStone" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2e2426" />
+      <stop offset="50%" stop-color="#140e10" />
+      <stop offset="100%" stop-color="#26191b" />
+    </linearGradient>
+
+    
+    <radialGradient id="humanSclera" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#e8deda" />
+      <stop offset="58%" stop-color="#bfa8a4" />
+      <stop offset="85%" stop-color="#6e4749" />
+      <stop offset="100%" stop-color="#290d10" />
+    </radialGradient>
+
+    
+    <radialGradient id="humanIris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4a3531" />
+      <stop offset="45%" stop-color="#2b1e1c" />
+      <stop offset="80%" stop-color="#170f0e" />
+      <stop offset="100%" stop-color="#080404" />
+    </radialGradient>
+
+    
+    <filter id="crimsonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur1" />
       <feMerge>
-        <feMergeNode in="blur" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="intenseGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
 
     
-    <radialGradient id="irisGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ff2a36" />
-      <stop offset="55%" stop-color="#9e0e16" />
-      <stop offset="100%" stop-color="#2b0205" />
-    </radialGradient>
+    <filter id="stoneGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.06 0" />
+      <feComposite in2="SourceGraphic" operator="in" />
+    </filter>
 
     
-    <clipPath id="eyelidClip">
-      <path d="M43 64 Q64 46 85 64 Q64 82 43 64 Z" />
+    <clipPath id="humanEyeClip">
+      <path d="M162 258 C196 196, 316 196, 350 256 C316 312, 196 312, 162 258 Z" />
     </clipPath>
   </defs>
 
   
-  <rect width="128" height="128" rx="16" fill="url(#voidBg)" stroke="#3d1217" stroke-width="2" />
+  <rect width="512" height="512" rx="48" fill="url(#slateBg)" stroke="#381419" stroke-width="4" />
+  <rect width="512" height="512" rx="48" fill="#ffffff" filter="url(#stoneGrain)" pointer-events="none" />
 
   
-  <g stroke="#59161e" stroke-width="1" fill="none" opacity="0.75">
-    <circle class="void-ring-outer" cx="64" cy="64" r="52" stroke-dasharray="6 4 1 4" />
-    <circle class="void-ring-inner" cx="64" cy="64" r="44" stroke-dasharray="2 6" />
-    <polygon points="64,108 22,36 106,36" stroke="#4a1118" stroke-width="1.2" />
-    <polygon points="64,20 22,92 106,92" stroke="#300a0e" stroke-width="0.8" />
+  <g stroke="#592229" stroke-width="2" fill="#12080a">
+    <circle cx="44" cy="44" r="14" />
+    <circle cx="468" cy="44" r="14" />
+    <circle cx="44" cy="468" r="14" />
+    <circle cx="468" cy="468" r="14" />
+    <path d="M38 40 L44 50 L50 40" fill="none" stroke="#9e2430" />
+    <path d="M462 48 L468 38 L474 48" fill="none" stroke="#9e2430" />
+    <path d="M38 464 L44 474 L50 464" fill="none" stroke="#9e2430" />
+    <path d="M462 472 L468 462 L474 472" fill="none" stroke="#9e2430" />
   </g>
 
   
-  <g class="void-veins" stroke="#a31621" stroke-width="1.4" stroke-linecap="round" fill="none" filter="url(#bloodGlow)">
-    <path d="M64 12 L61 24 L66 32 L64 41" />
-    <path d="M64 116 L67 103 L62 95 L64 87" />
-    <path d="M12 64 L25 61 L33 66 L41 64" />
-    <path d="M116 64 L103 67 L95 62 L87 64" />
-    <path d="M26 26 L36 35 L34 41 L43 47" opacity="0.7" />
-    <path d="M102 102 L92 93 L94 87 L85 81" opacity="0.7" />
-    <path d="M102 26 L91 34 L93 40 L84 46" opacity="0.7" />
-    <path d="M26 102 L37 94 L35 88 L44 82" opacity="0.7" />
+  <circle cx="256" cy="256" r="224" fill="url(#ancientStone)" stroke="#4a1a21" stroke-width="3" />
+  <circle cx="256" cy="256" r="192" fill="#090405" stroke="#361217" stroke-width="2" />
+
+  
+  <g class="rune-ring-outer">
+    <circle cx="256" cy="256" r="208" fill="none" stroke="#6e232d" stroke-width="1.2" stroke-dasharray="14 6 2 6" />
+    <text font-family="serif" font-size="15" font-weight="bold" fill="#8f2d38" letter-spacing="11">
+      <textPath href="#runePath" startOffset="0%">
+        ᚹ ᛟ ᛁ ᛞ ᛫ ᛏ ᚺ ᛖ ᛫ ᚨ ᛒ ᚤ ᛋ ᛋ ᛫ ᚹ ᚨ ᛏ ᚲ ᚺ ᛖ ᛋ ᛫ ᚤ ᛟ ᚢ ᛫ ᚾ ᛟ ᚹ ᛫
+      </textPath>
+    </text>
+  </g>
+  <path id="runePath" d="M 256, 256 m -203, 0 a 203,203 0 1,1 406,0 a 203,203 0 1,1 -406,0" fill="none" />
+
+  
+  <g class="rune-ring-inner" stroke="#5c1922" fill="none">
+    <circle cx="256" cy="256" r="176" stroke-width="1.5" stroke-dasharray="4 8" />
+    <polygon points="256,82 406,343 106,343" stroke-width="1.8" opacity="0.85" />
+    <polygon points="256,430 406,169 106,169" stroke-width="1.8" opacity="0.65" />
   </g>
 
   
-  <circle cx="64" cy="64" r="24" fill="#000000" stroke="#c91e28" stroke-width="1.5" filter="url(#bloodGlow)" />
+  <g stroke="#000000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M256 145 L248 115 L260 92 L252 64" />
+    <path d="M256 367 L265 398 L250 422 L259 448" />
+    <path d="M145 256 L114 246 L90 260 L64 251" />
+    <path d="M367 256 L398 266 L422 251 L448 260" />
+  </g>
+  <g class="blood-fissures" stroke="#d91e2a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M256 145 L248 115 L260 92 L252 64" />
+    <path d="M256 367 L265 398 L250 422 L259 448" />
+    <path d="M145 256 L114 246 L90 260 L64 251" />
+    <path d="M367 256 L398 266 L422 251 L448 260" />
+  </g>
 
   
-  <g class="void-eye-blink" filter="url(#bloodGlow)">
-    
-    <path d="M43 64 Q64 46 85 64 Q64 82 43 64 Z" fill="#140305" />
+  <circle cx="256" cy="256" r="112" fill="#020101" stroke="#421218" stroke-width="3" />
+  <circle cx="256" cy="256" r="102" fill="#000000" />
 
+  
+  <g fill="none" stroke="#3b181b" stroke-linecap="round" opacity="0.75">
     
-    <g clip-path="url(#eyelidClip)">
-      <g class="void-pupil-group">
-        
-        <circle cx="64" cy="64" r="8.5" fill="url(#irisGrad)" />
-        
-        <ellipse cx="64" cy="64" rx="2.1" ry="7.2" fill="#000000" />
-        
-        <circle cx="61.5" cy="61" r="1.1" fill="#ffd6d9" opacity="0.85" />
+    <path d="M168 238 C204 182, 308 182, 344 238" stroke-width="2" />
+    
+    <path d="M172 276 C210 322, 302 322, 340 276" stroke-width="1.8" />
+    <path d="M188 294 C224 328, 288 328, 324 294" stroke-width="1.2" opacity="0.5" />
+  </g>
+
+  
+  <g class="human-eyelid-blink">
+    
+    <path d="M162 258 C196 196, 316 196, 350 256 C316 312, 196 312, 162 258 Z" fill="url(#humanSclera)" />
+
+    <g clip-path="url(#humanEyeClip)">
+      
+      <path d="M160 258 C170 245, 182 248, 184 258 C182 268, 170 270, 160 258 Z" fill="#8f353b" opacity="0.85" />
+
+      
+      <g stroke="#a81c24" stroke-linecap="round" fill="none" opacity="0.72">
+        <path d="M178 252 Q196 244 214 250 M196 244 L204 234 M204 247 L212 243" stroke-width="1.2" />
+        <path d="M180 264 Q200 272 218 266 M198 268 L208 276" stroke-width="1.1" />
+        <path d="M344 252 Q322 242 302 249 M322 242 L312 232 M314 246 L304 241" stroke-width="1.3" />
+        <path d="M340 264 Q318 274 298 267 M320 269 L310 278" stroke-width="1.1" />
+        <path d="M235 212 Q242 224 238 232" stroke-width="0.9" />
+        <path d="M278 212 Q270 224 274 232" stroke-width="0.9" />
       </g>
+
+      
+      <g class="human-iris-mover">
+        
+        <circle cx="256" cy="256" r="41" fill="url(#humanIris)" stroke="#0f0808" stroke-width="2.5" />
+
+        
+        <g stroke="#755650" stroke-width="0.8" opacity="0.45">
+          <line x1="256" y1="217" x2="256" y2="235" />
+          <line x1="256" y1="295" x2="256" y2="277" />
+          <line x1="217" y1="256" x2="235" y2="256" />
+          <line x1="295" y1="256" x2="277" y2="256" />
+          <line x1="228" y1="228" x2="241" y2="241" />
+          <line x1="284" y1="284" x2="271" y2="271" />
+          <line x1="284" y1="228" x2="271" y2="241" />
+          <line x1="228" y1="284" x2="241" y2="271" />
+          <line x1="241" y1="220" x2="248" y2="236" />
+          <line x1="271" y1="220" x2="264" y2="236" />
+          <line x1="241" y1="292" x2="248" y2="276" />
+          <line x1="271" y1="292" x2="264" y2="276" />
+          <line x1="220" y1="241" x2="236" y2="248" />
+          <line x1="292" y1="241" x2="276" y2="248" />
+          <line x1="220" y1="271" x2="236" y2="264" />
+          <line x1="292" y1="271" x2="276" y2="264" />
+        </g>
+
+        
+        <circle class="human-pupil" cx="256" cy="256" r="16.5" fill="#030202" />
+
+        
+        <ellipse cx="243" cy="242" rx="6" ry="3.8" transform="rotate(-28 243 242)" fill="#ffffff" opacity="0.88" />
+        <circle cx="268" cy="268" r="2.2" fill="#ffe6e8" opacity="0.55" />
+      </g>
+
+      
+      <path d="M158 258 C196 212, 316 212, 354 256 C316 188, 196 188, 158 258 Z" fill="#080203" opacity="0.72" />
+      
+      <path d="M162 258 C196 304, 316 304, 350 256 C316 314, 196 314, 162 258 Z" fill="#2b090c" opacity="0.45" />
     </g>
 
     
-    <path d="M43 64 Q64 46 85 64 Q64 82 43 64 Z" fill="none" stroke="#e02834" stroke-width="1.5" />
-  </g>
-
-  
-  <g stroke="#7a1c24" stroke-width="1.2" fill="none" opacity="0.8">
-    <path d="M14 20 L18 14 L22 20" />
-    <path d="M106 14 L110 20 L114 14" />
-    <path d="M14 108 L18 114 L22 108" />
-    <path d="M106 114 L110 108 L114 114" />
+    <path d="M162 258 C196 196, 316 196, 350 256" fill="none" stroke="#140608" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M162 258 C196 312, 316 312, 350 256" fill="none" stroke="#47181d" stroke-width="2.2" stroke-linecap="round" />
   </g>
 </svg>
