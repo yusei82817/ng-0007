@@ -1,0 +1,133 @@
+<!doctype html>
+<html>
+  <head>
+    <meta cherset="UTF-8">
+    <style>
+      :root {
+  --bg-dark: #07090f;
+  --panel-bg: rgba(13, 18, 30, 0.88);
+  --neon-cyan: #00f3ff;
+  --neon-pink: #ff0055;
+  --neon-yellow: #fcee0a;
+  --text-main: #e0f7ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: "Courier New", Consolas, monospace;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  /* サイバー空間風のグリッド背景 */
+  background-image:
+    linear-gradient(rgba(0, 243, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ブラウン管モニター風の走査線オーバーレイ */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.35) 3px,
+    rgba(0, 0, 0, 0.35) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* 角を斜めにカットしたHUD風カード */
+.cyber-card {
+  background: var(--panel-bg);
+  border: 1px solid var(--neon-cyan);
+  box-shadow:
+    0 0 20px rgba(0, 243, 255, 0.25),
+    inset 0 0 15px rgba(0, 243, 255, 0.1);
+  padding: 2rem;
+  max-width: 480px;
+  width: 100%;
+  clip-path: polygon(
+    0 16px, 16px 0,
+    100% 0, 100% calc(100% - 16px),
+    calc(100% - 16px) 100%, 0 100%
+  );
+}
+
+.cyber-card::before {
+  content: "SYS.VER // 2077.09";
+  display: block;
+  font-size: 0.75rem;
+  color: var(--neon-yellow);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.75rem;
+}
+
+/* ネオン発光テキスト */
+.cyber-title {
+  font-size: 1.75rem;
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow:
+    0 0 8px rgba(0, 243, 255, 0.8),
+    0 0 20px rgba(0, 243, 255, 0.5);
+  margin-bottom: 1rem;
+}
+
+.cyber-text {
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: #a9c7d9;
+}
+
+/* ホバーで発光反転するボタン */
+.cyber-btn {
+  display: inline-block;
+  background: transparent;
+  color: var(--neon-pink);
+  border: 2px solid var(--neon-pink);
+  padding: 0.75rem 1.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 0, 85, 0.35);
+  transition: all 0.2s ease;
+  clip-path: polygon(
+    10px 0, 100% 0,
+    100% calc(100% - 10px), calc(100% - 10px) 100%,
+    0 100%, 0 10px
+  );
+}
+
+.cyber-btn:hover {
+  background: var(--neon-pink);
+  color: var(--bg-dark);
+  box-shadow: 0 0 25px var(--neon-pink);
+  transform: translateY(-2px);
+}
+    </style>
+  </head>
+  <body>
+    <div class="cyber-card">
+      <h1 class="cyber-title">亜空間を覗くのなら、その深淵に除かれる覚悟を決めろ</h1>
+      <p class="cyber-text">接続ステータス: オンライン。暗号化プロトコルが有効です。</p>
+      <a href="./Copys/index.html" class="cyber-btn" target="_blank">亜空間捜索</a>
+    </div>
+  </body>
+</html>
