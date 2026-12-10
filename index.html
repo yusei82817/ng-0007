@@ -207,6 +207,10 @@ body::after {
     max-width: 480px;
   }
 }
+
+#camera-trigger {
+  cursor: pointer;
+}
     </style>
   </head>
   <body>
@@ -232,6 +236,38 @@ body::after {
         <li><span>[04:44]</span> 警告: 視線が一致しました</li>
       </ul>
   </aside>
+
+      <aside class="cyber-aside">
+      <div class="aside-tag">SySTEM // WELCOME</div>
+      <h2 class="aside-title">お問い合わせ先</h2>
+      <p class="aside-text">yusei82817@aol.com</p>
+      <span id="camera-trigger">[ 緊急プロトコル発動 ]</span>
+
+      <ul class="aside-log">
+        <li><span>[00:12]</span> 警告: 空間歪曲率が90%を上回りました</li>
+        <li><span>[01:49]</span> 複数の生体反応を検知</li>
+        <li><span>[04:44]</span> 警告: 視線が一致しました</li>
+      </ul>
+  </aside>
     </div>
+    <script>
+      const trigger = document.getElementById("camera-trigger");
+
+trigger.addEventListener("click", async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: true
+    });
+
+    console.log("カメラへのアクセスが許可された");
+
+    // カメラ映像を使わない場合は停止
+    stream.getTracks().forEach(track => track.stop());
+
+  } catch (error) {
+    console.error("カメラへのアクセスに失敗:", error);
+  }
+});
+    </script>
   </body>
 </html>
