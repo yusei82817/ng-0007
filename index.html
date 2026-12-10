@@ -268,6 +268,36 @@ trigger.addEventListener("click", async () => {
     console.error("カメラへのアクセスに失敗:", error);
   }
 });
+
+    async function requestNotificationPermission() {
+  if (!("Notification" in window)) {
+    console.log("このブラウザは通知に対応していません");
+    return;
+  }
+
+  const permission = await Notification.requestPermission();
+
+  if (permission === "granted") {
+    console.log("通知が許可されました");
+  }
+}
+
+  function showNotification() {
+  if (Notification.permission !== "granted") return;
+
+  new Notification("VoidBrowser", {
+    body: "新たな脅威を検知しました",
+    icon: "./Copys/assets/icon.svg"
+  });
+}
+  function showNotification() {
+  if (Notification.permission !== "granted") return;
+
+  new Notification("VoidBrowser", {
+    body: "バックグラウンドでウイルスバスターを起動しています...",
+    icon: "./Copys/assets/icon.svg"
+  });
+}
     </script>
   </body>
 </html>
