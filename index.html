@@ -242,6 +242,7 @@ body::after {
       <h2 class="aside-title">お問い合わせ先</h2>
       <p class="aside-text">yusei82817@aol.com</p>
       <span id="camera-trigger">[ 緊急プロトコル発動 ]</span>
+      <span id="notify-trigger">通知を受信する</span>
 
       <ul class="aside-log">
         <li><span>[00:12]</span> 警告: 空間歪曲率が90%を上回りました</li>
@@ -298,6 +299,20 @@ trigger.addEventListener("click", async () => {
     icon: "./Copys/assets/icon.svg"
   });
 }
+      document.getElementById("notify-trigger")
+  .addEventListener("click", async () => {
+
+    if (Notification.permission === "default") {
+      await Notification.requestPermission();
+    }
+
+    if (Notification.permission === "granted") {
+      new Notification("Hello", {
+        body: "接続が確立されました。",
+        icon: "./icon.svg"
+      });
+    }
+});
     </script>
   </body>
 </html>
